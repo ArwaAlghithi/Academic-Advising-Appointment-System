@@ -1,0 +1,353 @@
+/* General Style */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #eef6ff;
+    color: #142e59;
+}
+
+
+/* Navigation Bar Improvement */
+.navigation {
+    background-color: white;
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    border-bottom: 1px solid #e0ebf5;
+}
+
+.navigation img {
+    width: 90px;
+    height: 80px;
+}
+
+.navigation a {
+    color: #142e59;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    margin-left: 15px;
+    padding: 8px 20px;
+    border-left: 2px solid #d5e0ec;
+}
+
+.navigation a:first-child {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+}
+
+.navigation a:hover {
+    color: #287fbd;
+}
+
+/* About Hero Section */
+.about-hero {
+    background-image: url("../images/uoh-buildingOverlay.webp");
+    background-size: cover;
+    background-position: center;
+    padding: 45px 7%;
+    min-height: 185px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 700px;
+    border-left: 5px solid #287fbd;
+    padding-left: 22px;
+}
+
+.hero-content h1 {
+    font-size: 46px;
+    color: #102c60;
+    margin: 0px 0px 15px 0px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #263d5c;
+    margin: 0px;
+}
+
+/* Purpose Section */
+.purpose-section {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    margin: 25px 5.5%;
+    padding: 20px 35px;
+    border: 1px solid #d5e6f7;
+    border-radius: 20px;
+    box-shadow: 0px 4px 12px #cbdced;
+}
+
+.purpose-icon {
+    background-color: #e1efff;
+    padding: 22px;
+    border-radius: 18px;
+    font-size: 42px;
+}
+
+.section-divider {
+    border-left: 2px solid #d5e0ec;
+    height: 85px;
+    margin: 0px 30px;
+}
+
+.purpose-content {
+    flex: 1;
+}
+
+.purpose-content h2 {
+    font-size: 30px;
+    color: #102c60;
+    margin: 0px 0px 8px 0px;
+}
+
+.purpose-content p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #52647b;
+    margin: 0px;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #102c60;
+    display: inline-block;
+    border-bottom: 4px solid #287fbd;
+    padding-bottom: 8px;
+    margin: 0px 0px 22px 0px;
+}
+
+/* Our Services */
+.services-section {
+    margin: 35px 5.5%;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.service-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #d5e6f7;
+    border-radius: 18px;
+    box-shadow: 0px 4px 12px #cbdced;
+}
+
+.service-icon {
+    background-color: #e1efff;
+    min-width: 65px;
+    padding: 18px 8px;
+    border-radius: 15px;
+    font-size: 32px;
+    text-align: center;
+}
+
+.service-content {
+    flex: 1;
+}
+
+.service-content h3 {
+    font-size: 20px;
+    color: #102c60;
+    margin: 5px 0px 12px 0px;
+}
+
+.service-content p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #52647b;
+    margin: 0px;
+}
+
+/* Who Can Use Our System */
+.users-section {
+    margin: 35px 5.5% 45px;
+}
+
+.users-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #d5e6f7;
+    border-radius: 20px;
+    box-shadow: 0px 4px 12px #cbdced;
+}
+
+.user-icon {
+    background-color: #e1efff;
+    padding: 20px;
+    border-radius: 18px;
+    font-size: 42px;
+}
+
+.user-content {
+    flex: 1;
+}
+
+.user-content h3 {
+    font-size: 25px;
+    color: #102c60;
+    margin: 0px 0px 8px 0px;
+}
+
+.user-content p {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #52647b;
+    margin: 0px;
+}
+
+/* Hover Effects */
+.service-card:hover,
+.user-card:hover,
+.purpose-section:hover {
+    box-shadow: 0px 6px 18px #a9c7e3;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 900px) {
+
+    .services-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .users-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    #navigation {
+        padding: 10px;
+    }
+
+    .about-hero {
+        padding: 30px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .purpose-section {
+        margin: 20px;
+        padding: 15px;
+    }
+
+    .purpose-icon {
+        font-size: 28px;
+        padding: 12px;
+    }
+
+    .section-divider {
+        margin: 0px 15px;
+    }
+
+    .purpose-content h2 {
+        font-size: 23px;
+    }
+
+    .purpose-content p {
+        font-size: 15px;
+    }
+
+    .services-section,
+    .users-section {
+        margin: 25px 20px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        padding: 15px;
+    }
+
+    .user-card {
+        padding: 15px;
+    }
+
+    .user-icon {
+        font-size: 28px;
+        padding: 12px;
+    }
+
+    .user-content h3 {
+        font-size: 20px;
+    }
+
+    .user-content p {
+        font-size: 15px;
+    }
+
+}
+/* FAQ Section */
+.faq-section {
+    margin: 30px 8%;
+    padding: 20px 30px;
+    background-color: white;
+    border: 1px solid #d5e6f7;
+    border-radius: 18px;
+    box-shadow: 0px 3px 10px #cbdced;
+}
+
+.faq-list dt {
+    font-size: 17px;
+    font-weight: bold;
+    color: #102c60;
+    margin-top: 14px;
+}
+
+.faq-list dd {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #52647b;
+    margin: 6px 0px 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0ebf5;
+}
+
+/* Footer */
+.footer {
+    background-color: #142e59;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.footer p {
+    margin: 8px 0px;
+    font-size: 15px;
+}

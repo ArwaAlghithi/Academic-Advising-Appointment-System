@@ -1,0 +1,219 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f8fd;
+  color: #2d3748;
+  margin: 20px;
+}
+
+.navigation {
+  background-color: white;
+  padding: 10px 40px;
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  border-bottom: 1px solid #e0ebf5;
+}
+
+.navigation img {
+  width: 90px;
+  height: 80px;
+}
+
+.navigation a {
+  color: #142e59;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.navigation a[href="FirstPage.html"] {
+  margin-left: 15px;
+  padding: 8px 20px;
+  border-left: 2px solid #d5e0ec;
+}
+
+.navigation a[href="AboutUs.html"] {
+  margin-left: 5px;
+  padding: 8px 20px;
+  border-left: 2px solid #d5e0ec;
+}
+
+.navigation a[href="AdvisorDashboard.html"] {
+  margin-left: 5px;
+  padding: 8px 20px;
+  border-left: 2px solid #d5e0ec;
+}
+
+.navigation a:hover {
+  color: #287fbd;
+}
+
+h1 {
+  color: #102a56;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #102a56;
+  font-size: 18px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #72b6ed;
+  padding-bottom: 5px;
+}
+
+p {
+  color: #4a5568;
+  margin-bottom: 15px;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background-color: #cbd5e0;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  margin-bottom: 20px;
+}
+
+th {
+  background-color: #102a56;
+  color: #ffffff;
+  padding: 12px;
+  text-align: left;
+  font-weight: bold;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e8f2ff;
+}
+
+tr:hover {
+  background-color: #e8f2ff;
+}
+
+/* أزرار Accept و Reject و Modify */
+.btn-accept,
+.btn-reject,
+.btn-modify,
+input[value="Accept"],
+input[value="Reject"],
+input[value="Modify"] {
+  padding: 6px 12px !important;
+  font-weight: bold !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+}
+
+.btn-accept,
+input[value="Accept"] {
+  background-color: #e6f6ec !important;
+  color: #22543d !important;
+  border: 1px solid #22543d !important;
+}
+
+.btn-reject,
+input[value="Reject"] {
+  background-color: #fde8e8 !important;
+  color: #9b2c2c !important;
+  border: 1px solid #9b2c2c !important;
+}
+
+.btn-modify,
+input[value="Modify"] {
+  background-color: #fff2cc !important;
+  color: #744210 !important;
+  border: 1px solid #744210 !important;
+}
+
+input[type="checkbox"] {
+  cursor: pointer;
+}
+
+form {
+  background-color: #ffffff;
+  max-width: 450px;
+  margin: 25px auto;
+  padding: 30px;
+  border-radius: 10px;
+  border: 1px solid #e0ebf5;
+  box-shadow: 0 4px 12px rgba(16, 42, 86, 0.08);
+  text-align: left;
+}
+
+label {
+  font-weight: bold;
+  color: #102a56;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+input[readonly] {
+  background-color: #edf2f7;
+  color: #4a5568;
+  cursor: not-allowed;
+}
+
+input[type="submit"] {
+  background-color: #102a56;
+  color: #ffffff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+input[type="submit"]:hover {
+  background-color: #287fbd;
+}
+
+input[value="Cancel"] {
+  padding: 10px 20px;
+  background-color: #e2e8f0;
+  color: #2d3748;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+input[value="Cancel"]:hover {
+  background-color: #cbd5e0;
+}
+
+/* Footer */
+.footer {
+  background-color: #142e59;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+.footer p {
+  color: white;
+  margin: 8px 0px;
+  font-size: 15px;
+}
