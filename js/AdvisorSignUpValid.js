@@ -9,7 +9,7 @@ function ValidateForm(){
         return false;
     }
 
-    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let emailPattern = /^[a-zA-Z]+(\.[a-zA-Z]+)*@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     let phonePattern = /^05\d{8}$/;
     let passwordPattren = /^(?=(.*[a-zA-Z]){6,})(?=(.*\d){2,})[^\s]+$/;
 
