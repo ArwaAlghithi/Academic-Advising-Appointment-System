@@ -1,3 +1,22 @@
+<?php
+require_once 'php/db.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action_id'], $_POST['new_status'])) {
+    $action_id = (int)$_POST['action_id'];
+    $new_status = $_POST['new_status'];
+
+    $stmt = mysqli_prepare($conn, "UPDATE appointments SET status = ? WHERE id = ?");
+    mysqli_stmt_bind_param($stmt, "si", $new_status, $action_id);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+
+    header("Location: AdvisorDashboard.php");
+    exit;
+}
+
+$pending_result = mysqli_query($conn, "SELECT * FROM appointments WHERE LOWER(status) = 'pending' ORDER BY id DESC");
+$confirmed_result = mysqli_query($conn, "SELECT * FROM appointments WHERE LOWER(status) IN ('confirmed', 'approved', 'accepted') ORDER BY id DESC");
+?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 
@@ -10,7 +29,7 @@
 
 <?php include 'php/header.php'; ?>
 
-    <img src="images/uoh-buildingOverlay.webp" alt="University of Hail" width="1200" height="200" />
+    <img src="images/uoh-buildingOverlay.webp" alt="University of Hail"  />
 
     <h1>Advisor Dashboard</h1>
     <p>Welcome, Dr. Sara Alotaibi</p>
@@ -36,47 +55,30 @@
             <th>Action</th>
         </tr>
 
-        <tr>
-            <td>Elaf Alharbi</td>
-            <td>2024101234</td>
-            <td>Wed, Oct 29, 2026<br>10:00 AM - 10:30 AM</td>
-            <td>Academic advising about course plan</td>
-            <td>
-                <input type="button" value="Accept" class="btn-accept" onclick="alert('Appointment accepted for Elaf Alharbi.')"/>
-                <input type="button" value="Reject" class="btn-reject" onclick="alert('Appointment rejected for Elaf Alharbi.')"/>
-                <a href="modify.php?student=Elaf%20Alharbi&id=2024101234">
-                    <input type="button" value="Modify" class="btn-modify"/>
-                </a>
-            </td>
-        </tr>
-
-        <tr>
-            <td>Rana Al-Qahtani</td>
-            <td>2024105678</td>
-            <td>Thu, Oct 30, 2026<br>02:00 PM - 02:30 PM</td>
-            <td>Course registration in next semester</td>
-            <td>
-                <input type="button" value="Accept" class="btn-accept" onclick="alert('Appointment accepted for Rana Al-Qahtani.')"/>
-                <input type="button" value="Reject" class="btn-reject" onclick="alert('Appointment rejected for Rana Al-Qahtani.')"/>
-                <a href="modify.php?student=Rana%20Al-Qahtani&id=2024105678">
-                    <input type="button" value="Modify" class="btn-modify"/>
-                </a>
-            </td>
-        </tr>
-
-        <tr>
-            <td>Nouf Al-Shahrani</td>
-            <td>2024109012</td>
-            <td>Fri, Oct 31, 2026<br>11:00 AM - 11:30 AM</td>
-            <td>Academic plan in CSCE major</td>
-            <td>
-                <input type="button" value="Accept" class="btn-accept" onclick="alert('Appointment accepted for Nouf Al-Shahrani.')"/>
-                <input type="button" value="Reject" class="btn-reject" onclick="alert('Appointment rejected for Nouf Al-Shahrani.')"/>
-                <a href="modify.php?student=Nouf%20Al-Shahrani&id=2024109012">
-                    <input type="button" value="Modify" class="btn-modify"/>
-                </a>
-            </td>
-        </tr>
+        <?php if ($pending_result && mysqli_num_rows($pending_result) > 0): ?>
+            <?php while ($row = mysqli_fetch_assoc($pending_result)): ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($row['student_name'] ?? ''); ?></td>
+                    <td><?php echo htmlspecialchars($row['student_id'] ?? ''); ?></td>
+                    <td>
+                        <?php echo htmlspecialchars($row['appointment_date'] ?? ''); ?><br>
+                        <?php echo htmlspecialchars($row['appointment_time'] ?? ''); ?>
+                    </td>
+                    <td><?php echo htmlspecialchars($row['reason'] ?? ''); ?></td>
+                    <td>
+                        <input type="button" value="Accept" class="btn-accept" onclick="updateStatus(<?php echo (int)$row['id']; ?>, 'confirmed', 'Accept appointment for <?php echo htmlspecialchars($row['student_name'] ?? 'Student', ENT_QUOTES); ?>?')"/>
+                        <input type="button" value="Reject" class="btn-reject" onclick="updateStatus(<?php echo (int)$row['id']; ?>, 'rejected', 'Reject appointment for <?php echo htmlspecialchars($row['student_name'] ?? 'Student', ENT_QUOTES); ?>?')"/>
+                        <a href="modify.php?student=<?php echo urlencode($row['student_name'] ?? ''); ?>&id=<?php echo urlencode($row['student_id'] ?? ''); ?>">
+                            <input type="button" value="Modify" class="btn-modify"/>
+                        </a>
+                    </td>
+                </tr>
+            <?php endwhile; ?>
+        <?php else: ?>
+            <tr>
+                <td colspan="5">No pending appointment requests.</td>
+            </tr>
+        <?php endif; ?>
     </table>
 
     <hr>
@@ -92,15 +94,41 @@
             <th>Status</th>
         </tr>
 
-        <tr>
-            <td>Dana Al-Fahad</td>
-            <td>Mon, Oct 27, 2026<br>09:00 AM - 09:30 AM</td>
-            <td>Course advising</td>
-            <td>
-                <input type="checkbox" checked/> Confirmed
-            </td>
-        </tr>
+        <?php if ($confirmed_result && mysqli_num_rows($confirmed_result) > 0): ?>
+            <?php while ($row = mysqli_fetch_assoc($confirmed_result)): ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($row['student_name'] ?? ''); ?></td>
+                    <td>
+                        <?php echo htmlspecialchars($row['appointment_date'] ?? ''); ?><br>
+                        <?php echo htmlspecialchars($row['appointment_time'] ?? ''); ?>
+                    </td>
+                    <td><?php echo htmlspecialchars($row['reason'] ?? ''); ?></td>
+                    <td>
+                        <input type="checkbox" checked disabled/> Confirmed
+                    </td>
+                </tr>
+            <?php endwhile; ?>
+        <?php else: ?>
+            <tr>
+                <td colspan="4">No confirmed appointments yet.</td>
+            </tr>
+        <?php endif; ?>
     </table>
+
+    <form id="statusForm" method="POST" style="display:none;">
+        <input type="hidden" name="action_id" id="action_id">
+        <input type="hidden" name="new_status" id="new_status">
+    </form>
+
+    <script>
+        function updateStatus(id, status, msg) {
+            if (confirm(msg)) {
+                document.getElementById('action_id').value = id;
+                document.getElementById('new_status').value = status;
+                document.getElementById('statusForm').submit();
+            }
+        }
+    </script>
 
 <?php include 'php/footer.php'; ?>
 

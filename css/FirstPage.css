@@ -197,7 +197,7 @@ a:focus {
 /* Responsive Design */
 @media screen and (max-width: 768px) {
 
-    #navigation {
+    .navigation {
         padding: 10px;
         gap: 15px;
     }

@@ -24,28 +24,26 @@ body {
   text-decoration: none;
   font-size: 18px;
   font-weight: bold;
-}
-
-.navigation a[href="FirstPage.html"] {
   margin-left: 15px;
   padding: 8px 20px;
   border-left: 2px solid #d5e0ec;
 }
 
-.navigation a[href="AboutUs.html"] {
-  margin-left: 5px;
-  padding: 8px 20px;
-  border-left: 2px solid #d5e0ec;
-}
-
-.navigation a[href="AdvisorDashboard.html"] {
-  margin-left: 5px;
-  padding: 8px 20px;
-  border-left: 2px solid #d5e0ec;
+.navigation a:first-child {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
 }
 
 .navigation a:hover {
   color: #287fbd;
+}
+
+img[src*="uoh-buildingOverlay"] {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
 }
 
 h1 {

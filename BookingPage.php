@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once "php/db.php";
 
 $message = "";
@@ -26,12 +27,16 @@ if (isset($_POST["book_appointment"])) {
 
     if ($advisor != "" && $day != "" && $time != "") {
 
-        $sql = "INSERT INTO appointments (advisor_name, appointment_date, appointment_time, status)
-                VALUES (?, ?, ?, 'Pending')";
+        $student_name = $_SESSION['student_name'] ?? 'Student';
+        $student_id = $_SESSION['student_id'] ?? '000000000';
+        $reason = 'Academic Advising';
+
+        $sql = "INSERT INTO appointments (student_name, student_id, advisor_name, appointment_date, appointment_time, reason, status)
+                VALUES (?, ?, ?, ?, ?, ?, 'Pending')";
 
         $stmt = mysqli_prepare($conn, $sql);
 
-        mysqli_stmt_bind_param($stmt, "sss", $advisor, $day, $time);
+        mysqli_stmt_bind_param($stmt, "ssssss", $student_name, $student_id, $advisor, $day, $time, $reason);
 
         if (mysqli_stmt_execute($stmt)) {
             $message = "Appointment booked successfully!";

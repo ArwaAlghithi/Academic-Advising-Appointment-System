@@ -113,14 +113,14 @@ body {
     padding: 10px 40px;
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 0px;
     border-bottom: 1px solid #E0EBF5;
 }
 
 .navigation img {
-    width: 70px;
-    height: 65px;
-    object-fit: contain;
+    width: 90px;
+    height: 80px;
+    /* object-fit: contain; */
 }
 
 .navigation a {
@@ -128,8 +128,15 @@ body {
     text-decoration: none;
     font-size: 18px;
     font-weight: bold;
+    margin-left: 15px;
     padding: 8px 20px;
     border-left: 2px solid #d5e0ec;
+}
+
+.navigation a:first-child {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
 }
 
 .navigation a:hover {

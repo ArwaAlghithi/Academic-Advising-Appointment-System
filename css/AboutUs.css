@@ -240,7 +240,7 @@ body {
 
 @media screen and (max-width: 600px) {
 
-    #navigation {
+    .navigation {
         padding: 10px;
     }
 
